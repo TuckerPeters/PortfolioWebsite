@@ -1,30 +1,484 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tucker Peters - Portfolio</title>
-    <script>
-      // Check for dark mode preference on page load 
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-      }
-    </script>
-  </head>
-  <body>
-    <!-- Netlify Form - Hidden for prerendering detection -->
-    <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
-      <input type="hidden" name="form-name" value="contact" />
-      <input type="text" name="bot-field" />
-      <input type="text" name="name" />
-      <input type="email" name="email" />
-      <input type="text" name="subject" />
-      <textarea name="message"></textarea>
-    </form>
-    
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tucker Peters | Co-Founder of Niska and Defense Technology Builder</title>
+<meta name="description" content="Tucker Peters is Co-Founder of Niska and Co-Creator and Research Lead on DIU and Team Niska Innovating for Defense, building decentralized swarm systems and applied AI.">
+<meta name="author" content="Tucker Peters">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tuckerpeters.com/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://tuckerpeters.com/">
+<meta property="og:site_name" content="Tucker Peters">
+<meta property="og:title" content="Tucker Peters | Co-Founder of Niska and Defense Technology Builder">
+<meta property="og:description" content="Tucker Peters is Co-Founder of Niska and Co-Creator and Research Lead on DIU and Team Niska Innovating for Defense, building decentralized swarm systems and applied AI.">
+<meta property="og:image" content="https://tuckerpeters.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tucker Peters in a navy blazer and white shirt">
+<meta property="og:locale" content="en_US">
+<meta property="profile:first_name" content="Tucker">
+<meta property="profile:last_name" content="Peters">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tucker Peters | Co-Founder of Niska and Defense Technology Builder">
+<meta name="twitter:description" content="Tucker Peters is Co-Founder of Niska and Co-Creator and Research Lead on DIU and Team Niska Innovating for Defense, building decentralized swarm systems and applied AI.">
+<meta name="twitter:image" content="https://tuckerpeters.com/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="Tucker Peters in a navy blazer and white shirt">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://tuckerpeters.com/#person",
+      "name": "Tucker Peters",
+      "url": "https://tuckerpeters.com/",
+      "image": "https://tuckerpeters.com/assets/tucker-portrait.jpg",
+      "description": "Tech founder and builder working on defense technology, decentralized systems, and applied AI.",
+      "jobTitle": "Co-Founder",
+      "worksFor": { "@type": "Organization", "name": "Niska", "url": "https://www.niska.ai" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "William & Mary", "url": "https://www.wm.edu" },
+      "homeLocation": { "@type": "Place", "name": "Westport, Connecticut" },
+      "sameAs": [
+        "https://www.linkedin.com/in/tucker-peters/",
+        "https://github.com/TuckerPeters",
+        "https://www.niska.ai"
+      ],
+      "knowsAbout": [
+        "Decentralized autonomous systems",
+        "Swarm command and control",
+        "Applied AI systems",
+        "Multi-agent orchestration",
+        "Defense technology",
+        "Human-AI interfaces"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tuckerpeters.com/#website",
+      "url": "https://tuckerpeters.com/",
+      "name": "Tucker Peters",
+      "inLanguage": "en-US",
+      "author": { "@id": "https://tuckerpeters.com/#person" },
+      "publisher": { "@id": "https://tuckerpeters.com/#person" }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://tuckerpeters.com/#profilepage",
+      "url": "https://tuckerpeters.com/",
+      "name": "Tucker Peters",
+      "inLanguage": "en-US",
+      "isPartOf": { "@id": "https://tuckerpeters.com/#website" },
+      "about": { "@id": "https://tuckerpeters.com/#person" },
+      "mainEntity": { "@id": "https://tuckerpeters.com/#person" },
+      "primaryImageOfPage": "https://tuckerpeters.com/assets/tucker-portrait.jpg"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="nav" id="nav">
+  <nav class="nav-inner" aria-label="Primary">
+    <a class="nav-brand" href="#top">Tucker Peters</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" data-section aria-labelledby="heroName">
+    <div class="hero-atmos" aria-hidden="true"></div>
+    <div class="hero-portrait">
+      <div class="hero-portrait-in">
+        <img src="assets/tucker-portrait.jpg" alt="Tucker Peters in a navy blazer and white shirt" width="2000" height="1731" decoding="async" fetchpriority="high">
+      </div>
+    </div>
+
+    <div class="hero-inner">
+      <p class="hero-eyebrow hero-in" style="--d:80ms">Co-Founder of Niska</p>
+      <h1 class="hero-name" id="heroName" aria-label="Tucker Peters">
+        <span class="hero-name-line" aria-hidden="true"><span style="--d:120ms">Tucker</span></span>
+        <span class="hero-name-line" aria-hidden="true"><span style="--d:200ms">Peters</span></span>
+      </h1>
+      <p class="hero-line hero-in" style="--d:380ms">Building AI that extends what people and organizations can do.</p>
+      <p class="hero-roles hero-in" style="--d:460ms">Tech founder and builder working on defense technology, decentralized systems, and applied AI.</p>
+      <div class="hero-cta hero-in" style="--d:540ms">
+        <a class="btn btn-dark" href="#work">Explore work</a>
+        <a class="link-chev link-accent" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <a class="hero-cue" href="#about" aria-label="Continue to About">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" data-section aria-labelledby="aboutTitle">
+    <div class="wrap about-grid">
+      <h2 class="display about-title reveal" id="aboutTitle">A builder at the intersection of AI, defense, and people.</h2>
+      <div class="about-body reveal" style="--d:110ms">
+        <p class="lede">I am a tech founder and builder working on defense technology, decentralized systems, and applied AI.</p>
+        <p class="body">I am Co-Founder of Niska, where we build AI infrastructure and vertical platforms. I care about building systems that hold up in the real world and that leave people more capable than they were before.</p>
+        <dl class="facts">
+          <div><dt>Now</dt><dd>Co-Founder, Niska</dd></div>
+          <div><dt>Defense</dt><dd>Co-Creator and Research Lead, DIU and Team Niska I4D</dd></div>
+          <div><dt>Community</dt><dd>Founder and President, William & Mary AI Club</dd></div>
+          <div><dt>Earlier</dt><dd>Founder and CEO, GenEdu</dd></div>
+          <div><dt>Education</dt><dd>B.A. Finance and Government, William & Mary, Expected 2028</dd></div>
+          <div><dt>From</dt><dd>Westport, Connecticut</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work" data-section aria-labelledby="workTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="display" id="workTitle">Selected work.</h2>
+        <p class="sub">Companies, platforms, and communities I have helped build.</p>
+      </div>
+
+      <div class="bento">
+        <button class="tile tile-niska reveal" type="button" data-drawer="niska" aria-haspopup="dialog">
+          <span class="tile-copy">
+            <span class="tile-role">Co-Founder</span>
+            <span class="tile-title">Niska</span>
+            <span class="tile-desc">Production AI systems that turn messy, unstructured workflows into reliable end-to-end execution, with verification and human oversight built in.</span>
+          </span>
+          <span class="tile-shot" aria-hidden="true">
+            <span class="shot shot-niska"><img src="assets/finland-dusk.jpg" alt="" width="2560" height="1440" loading="lazy" decoding="async"></span>
+          </span>
+          <span class="tile-plus" aria-hidden="true"></span>
+          <span class="vh">Open details</span>
+        </button>
+
+        <button class="tile tile-i4d reveal" type="button" data-drawer="i4d" aria-haspopup="dialog" style="--d:90ms">
+          <span class="tile-copy">
+            <span class="tile-role">Co-Creator and Research Lead</span>
+            <span class="tile-title">Innovating for Defense</span>
+            <span class="tile-desc">Decentralized command and control for swarms of aircraft. The swarm verifies targets together and keeps flying the mission when communications fail.</span>
+          </span>
+          <span class="tile-caps">
+            <span class="tile-cap"><span class="tile-cap-name">Shared targeting</span><span class="tile-cap-text">Aircraft confirm a target only when several independently agree.</span></span>
+            <span class="tile-cap"><span class="tile-cap-name">No single point of failure</span><span class="tile-cap-text">No single aircraft carries the mission on its own.</span></span>
+          </span>
+          <span class="tile-plus" aria-hidden="true"></span>
+          <span class="vh">Open details</span>
+        </button>
+
+        <button class="tile tile-wgs reveal" type="button" data-drawer="wgs" aria-haspopup="dialog" style="--d:150ms">
+          <span class="tile-copy">
+            <span class="tile-role">Digital Strategy and AI Infrastructure</span>
+            <span class="tile-title">WGS Systems</span>
+            <span class="tile-desc">Defense and government technology. AI strategy and an on-prem business development platform for federal contracting.</span>
+          </span>
+          <span class="tile-plus" aria-hidden="true"></span>
+          <span class="vh">Open details</span>
+        </button>
+
+        <button class="tile tile-aiclub reveal" type="button" data-drawer="aiclub" aria-haspopup="dialog">
+          <span class="tile-copy">
+            <span class="tile-role">Founder and President</span>
+            <span class="tile-title">William & Mary AI Club</span>
+            <span class="tile-desc">A technical community of 150+ members that ships applied AI systems and runs hands-on workshops.</span>
+          </span>
+          <span class="tile-shot" aria-hidden="true">
+            <span class="shot shot-aiclub"><img src="assets/aiclub.png" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span>
+          </span>
+          <span class="tile-plus" aria-hidden="true"></span>
+          <span class="vh">Open details</span>
+        </button>
+
+        <button class="tile tile-genedu reveal" type="button" data-drawer="genedu" aria-haspopup="dialog" style="--d:90ms">
+          <span class="tile-copy">
+            <span class="tile-role">Founder and CEO</span>
+            <span class="tile-title">GenEdu</span>
+            <span class="tile-desc">A software and product studio that shipped 5+ client products across learning and professional services.</span>
+          </span>
+          <span class="tile-shot" aria-hidden="true">
+            <span class="shot shot-genedu"><img src="assets/genedu.png" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span>
+          </span>
+          <span class="tile-plus" aria-hidden="true"></span>
+          <span class="vh">Open details</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="research" id="research" data-section aria-labelledby="researchTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="display" id="researchTitle">Research with a human purpose.</h2>
+        <p class="sub">As machines grow more capable, the question that drives my research is how they help people become more capable too.</p>
+      </div>
+
+      <div class="seg-row reveal">
+        <div class="seg" role="tablist" aria-label="Research areas">
+          <span class="seg-thumb" id="segThumb" aria-hidden="true"></span>
+          <button class="seg-btn is-active" type="button" role="tab" id="tab-autonomy" aria-selected="true" aria-controls="panel-autonomy"><span>Decentralized</span> <span>Autonomy</span></button>
+          <button class="seg-btn" type="button" role="tab" id="tab-agents" aria-selected="false" aria-controls="panel-agents" tabindex="-1"><span>Applied Agent</span> <span>Systems</span></button>
+          <button class="seg-btn" type="button" role="tab" id="tab-augment" aria-selected="false" aria-controls="panel-augment" tabindex="-1"><span>Human Augmentation</span> <span>and Interfaces</span></button>
+        </div>
+      </div>
+
+      <div class="panels" id="panels">
+        <article class="panel is-active" role="tabpanel" id="panel-autonomy" aria-labelledby="tab-autonomy" tabindex="0">
+          <div class="panel-split panel-research">
+            <div class="panel-copy">
+              <p class="panel-role">Currently exploring</p>
+              <h3 class="panel-title">Decentralized Autonomy</h3>
+              <p class="panel-text">I am studying how groups of autonomous machines can coordinate, check one another, and keep working when communication is weak, contested, or gone.</p>
+              <p class="panel-text">The open question is how a swarm stays reliable as it grows and as individual members drop out, without depending on any single machine.</p>
+              <p class="panel-note">Early simulation work, validated across 54,000 simulated missions, suggests the approach holds up as swarms scale.</p>
+            </div>
+            <figure class="rg" aria-label="A mesh of autonomous nodes that keep their links and reach agreement when one node drops out">
+              <svg class="rg-svg rg-mesh" viewBox="0 0 560 420" role="img" aria-labelledby="rgMeshT">
+                <title id="rgMeshT">Decentralized swarm mesh reaching distributed consensus</title>
+                <defs>
+                  <pattern id="rgDots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d2d2d7"/></pattern>
+                  <radialGradient id="rgGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0071e3" stop-opacity=".14"/><stop offset="1" stop-color="#0071e3" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect x="0" y="0" width="560" height="420" fill="url(#rgDots)" opacity=".7"/>
+                <circle cx="280" cy="205" r="190" fill="url(#rgGlow)"/>
+                <g class="rg-links" fill="none" stroke="#b9c3d3" stroke-width="1.2">
+                  <line x1="280" y1="70" x2="160" y2="130"/>
+                  <line x1="160" y1="130" x2="110" y2="240"/><line x1="160" y1="130" x2="280" y2="200"/>
+                  <line x1="110" y1="240" x2="190" y2="330"/><line x1="110" y1="240" x2="280" y2="200"/>
+                  <line x1="450" y1="240" x2="370" y2="330"/><line x1="450" y1="240" x2="280" y2="200"/>
+                  <line x1="190" y1="330" x2="370" y2="330"/><line x1="190" y1="330" x2="280" y2="200"/>
+                  <line x1="370" y1="330" x2="280" y2="200"/>
+                  <line x1="280" y1="70" x2="280" y2="200"/>
+                </g>
+                <g class="rg-links-off" fill="none" stroke="#b9c3d3" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5">
+                  <line x1="280" y1="70" x2="400" y2="130"/><line x1="400" y1="130" x2="450" y2="240"/><line x1="400" y1="130" x2="280" y2="200"/>
+                </g>
+                <g class="rg-flow" fill="none" stroke="#0071e3" stroke-width="1.6" stroke-linecap="round">
+                  <line x1="280" y1="70" x2="160" y2="130"/><line x1="160" y1="130" x2="110" y2="240"/>
+                  <line x1="110" y1="240" x2="190" y2="330"/><line x1="190" y1="330" x2="370" y2="330"/>
+                  <line x1="370" y1="330" x2="450" y2="240"/>
+                </g>
+                <path class="rg-reroute" d="M450 240 Q348 172 280 70" fill="none" stroke="#0071e3" stroke-width="1.4" stroke-dasharray="4 5" stroke-linecap="round"/>
+                <g class="rg-node">
+                  <g transform="translate(280 70)"><circle r="22" class="rg-halo"/><circle r="11" class="rg-core"/></g>
+                  <g transform="translate(160 130)"><circle r="22" class="rg-halo"/><circle r="11" class="rg-core"/></g>
+                  <g transform="translate(110 240)"><circle r="22" class="rg-halo"/><circle r="11" class="rg-core"/></g>
+                  <g transform="translate(190 330)"><circle r="22" class="rg-halo"/><circle r="11" class="rg-core"/></g>
+                  <g transform="translate(370 330)"><circle r="22" class="rg-halo"/><circle r="11" class="rg-core"/></g>
+                  <g transform="translate(450 240)"><circle r="22" class="rg-halo"/><circle r="11" class="rg-core"/></g>
+                  <g transform="translate(280 200)"><circle r="30" class="rg-halo rg-halo-main"/><circle r="15" class="rg-core rg-core-main"/></g>
+                  <g transform="translate(400 130)" class="rg-dropped"><circle r="12" class="rg-core-off"/><path class="rg-x" d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#86868b" stroke-width="1.4" stroke-linecap="round"/></g>
+                </g>
+                <g class="rg-labels" font-size="12" fill="#6e6e73" font-weight="500">
+                  <text x="280" y="394" text-anchor="middle">Distributed consensus across the mesh</text>
+                  <text x="424" y="134">node offline</text>
+                </g>
+              </svg>
+            </figure>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel" id="panel-agents" aria-labelledby="tab-agents" tabindex="0">
+          <div class="panel-split panel-research">
+            <div class="panel-copy">
+              <p class="panel-role">Currently exploring</p>
+              <h3 class="panel-title">Applied Agent Systems</h3>
+              <p class="panel-text">I am exploring how AI systems can plan, check, and carry out complex real-world workflows alongside the people who are responsible for them.</p>
+              <p class="panel-text">The goal is agents that take on messy work end to end while people keep oversight, verification, and the final say.</p>
+              <p class="panel-note">Production systems at Niska already search libraries of 300,000+ pages with cited answers, which shows how much of this work can be made reliable.</p>
+            </div>
+            <figure class="rg" aria-label="A flow from unstructured input through specialized agents to a human oversight gate and verified output">
+              <svg class="rg-svg rg-agents" viewBox="0 0 560 420" role="img" aria-labelledby="rgAgentsT">
+                <title id="rgAgentsT">Multi-agent orchestration and verification flow</title>
+                <defs>
+                  <pattern id="rgDots2" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d2d2d7"/></pattern>
+                </defs>
+                <rect x="0" y="0" width="560" height="420" fill="url(#rgDots2)" opacity=".7"/>
+                <g class="rg-wire" fill="none" stroke="#c7cedb" stroke-width="1.3">
+                  <path d="M118 210 C150 210 150 110 186 110"/><path d="M118 210 L186 210"/><path d="M118 210 C150 210 150 310 186 310"/>
+                  <path d="M314 110 C350 110 350 210 384 210"/><path d="M314 210 L384 210"/><path d="M314 310 C350 310 350 210 384 210"/>
+                  <path d="M448 210 L484 210"/>
+                </g>
+                <g class="rg-wire-live" fill="none" stroke="#0071e3" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M118 210 C150 210 150 110 186 110"/><path d="M118 210 L186 210"/><path d="M118 210 C150 210 150 310 186 310"/>
+                  <path d="M314 110 C350 110 350 210 384 210"/><path d="M314 210 L384 210"/><path d="M314 310 C350 310 350 210 384 210"/>
+                  <path d="M448 210 L484 210"/>
+                </g>
+                <g class="rg-box" transform="translate(30 168)">
+                  <rect width="88" height="84" rx="16"/>
+                  <g class="rg-doc" stroke="#6e6e73" stroke-width="1.4" stroke-linecap="round"><line x1="20" y1="26" x2="66" y2="22"/><line x1="20" y1="40" x2="58" y2="42"/><line x1="20" y1="54" x2="68" y2="50"/><line x1="20" y1="66" x2="50" y2="68"/></g>
+                </g>
+                <g class="rg-agent" transform="translate(186 84)"><rect width="128" height="52" rx="14"/><circle cx="24" cy="26" r="7"/><rect class="rg-bar" x="42" y="20" width="66" height="5" rx="2.5"/><rect class="rg-bar rg-bar-2" x="42" y="30" width="44" height="4" rx="2"/></g>
+                <g class="rg-agent" transform="translate(186 184)"><rect width="128" height="52" rx="14"/><circle cx="24" cy="26" r="7"/><rect class="rg-bar" x="42" y="20" width="66" height="5" rx="2.5"/><rect class="rg-bar rg-bar-2" x="42" y="30" width="44" height="4" rx="2"/></g>
+                <g class="rg-agent" transform="translate(186 284)"><rect width="128" height="52" rx="14"/><circle cx="24" cy="26" r="7"/><rect class="rg-bar" x="42" y="20" width="66" height="5" rx="2.5"/><rect class="rg-bar rg-bar-2" x="42" y="30" width="44" height="4" rx="2"/></g>
+                <g class="rg-gate" transform="translate(416 210)">
+                  <circle r="40" class="rg-gate-ring"/><circle r="32" class="rg-gate-core"/>
+                  <circle cy="-8" r="7" class="rg-person"/><path d="M-13 14 C-13 3 13 3 13 14" class="rg-person-body"/>
+                </g>
+                <g class="rg-out" transform="translate(484 178)"><rect width="56" height="64" rx="15"/><path d="M18 33 l7 7 l14 -15" class="rg-check"/></g>
+                <g class="rg-labels" font-size="12" fill="#6e6e73" font-weight="500" text-anchor="middle">
+                  <text x="74" y="276">Unstructured</text>
+                  <text x="74" y="276" dy="1.3em">input</text>
+                  <text x="250" y="366">Specialized agents</text>
+                  <text x="416" y="276">Human</text>
+                  <text x="416" y="276" dy="1.3em">oversight</text>
+                  <text x="512" y="276">Verified</text>
+                </g>
+              </svg>
+            </figure>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel" id="panel-augment" aria-labelledby="tab-augment" tabindex="0">
+          <div class="panel-split panel-research">
+            <div class="panel-copy">
+              <p class="panel-role">Currently exploring</p>
+              <h3 class="panel-title">Human Augmentation and Interfaces</h3>
+              <p class="panel-text">I am looking at how new kinds of interfaces and ambient sensing could extend what people perceive, notice, and decide.</p>
+              <p class="panel-text">The question underneath is how technology can become a natural extension of a person rather than another tool that competes for attention.</p>
+            </div>
+            <figure class="rg" aria-label="Layered concentric waveforms flowing from sensory signals toward perception and decision">
+              <svg class="rg-svg rg-sense" viewBox="0 0 560 420" role="img" aria-labelledby="rgSenseT">
+                <title id="rgSenseT">Signal and perception interface schematic</title>
+                <defs>
+                  <pattern id="rgDots3" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d2d2d7"/></pattern>
+                  <radialGradient id="rgGlow3" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0071e3" stop-opacity=".12"/><stop offset="1" stop-color="#0071e3" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect x="0" y="0" width="560" height="420" fill="url(#rgDots3)" opacity=".7"/>
+                <g transform="translate(10 0)">
+                <circle cx="190" cy="210" r="180" fill="url(#rgGlow3)"/>
+                <g class="rg-rings" fill="none" stroke="#c7cedb" stroke-width="1.1">
+                  <circle cx="190" cy="210" r="150"/><circle cx="190" cy="210" r="118"/><circle cx="190" cy="210" r="86"/><circle cx="190" cy="210" r="54"/>
+                </g>
+                <g class="rg-pulse" fill="none" stroke="#0071e3" stroke-width="1.3">
+                  <circle cx="190" cy="210" r="54"/><circle cx="190" cy="210" r="54"/><circle cx="190" cy="210" r="54"/>
+                </g>
+                <circle cx="190" cy="210" r="16" fill="#0071e3"/>
+                <circle cx="190" cy="210" r="6" fill="#ffffff"/>
+                <g class="rg-ticks" stroke="#b9c3d3" stroke-width="1">
+                  <line x1="190" y1="52" x2="190" y2="64"/><line x1="190" y1="356" x2="190" y2="368"/><line x1="32" y1="210" x2="44" y2="210"/><line x1="336" y1="210" x2="348" y2="210"/>
+                </g>
+                <g fill="none" stroke-linecap="round">
+                  <path class="rg-wave rg-wave-1" d="M350 150 q10 -18 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#8fa3c2" stroke-width="1.4"/>
+                  <path class="rg-wave rg-wave-2" d="M350 210 q10 -30 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#0071e3" stroke-width="1.7"/>
+                  <path class="rg-wave rg-wave-3" d="M350 270 q10 -12 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#8fa3c2" stroke-width="1.4"/>
+                </g>
+                <g class="rg-arrive">
+                  <circle cx="510" cy="150" r="3" fill="#8fa3c2"/><circle cx="510" cy="210" r="3.5" fill="#0071e3"/><circle cx="510" cy="270" r="3" fill="#8fa3c2"/>
+                </g>
+                <g class="rg-labels" font-size="12" fill="#6e6e73" font-weight="500" text-anchor="middle">
+                  <text x="190" y="394">Ambient signals</text>
+                  <text x="430" y="310">Perception</text>
+                </g>
+                </g>
+              </svg>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / SOHO -->
+  <section class="closing" id="contact" data-section aria-labelledby="contactTitle">
+    <div class="wrap closing-inner">
+      <h2 class="closing-title reveal" id="contactTitle">Let’s build what’s next.</h2>
+      <p class="closing-sub reveal" style="--d:80ms">Open to conversations about research, building, and collaboration.</p>
+      <form class="contact-form reveal" style="--d:160ms" id="contactForm" name="contact" method="POST" action="/" data-netlify="true" data-netlify-honeypot="bot-field" netlify-honeypot="bot-field" novalidate aria-label="Send Tucker a message">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="cf-hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="cf-fields" id="contactFields">
+          <div class="cf-row">
+            <div class="cf-field">
+              <label for="cfName">Name</label>
+              <input type="text" id="cfName" name="name" autocomplete="name" placeholder="Your name" required>
+              <p class="cf-msg" id="cfNameMsg" hidden>Enter your name.</p>
+            </div>
+            <div class="cf-field">
+              <label for="cfEmail">Email</label>
+              <input type="email" id="cfEmail" name="email" autocomplete="email" inputmode="email" placeholder="Your email" required>
+              <p class="cf-msg" id="cfEmailMsg" hidden>Enter a valid email address.</p>
+            </div>
+          </div>
+          <div class="cf-field">
+            <label for="cfMessage">Message</label>
+            <textarea id="cfMessage" name="message" rows="4" placeholder="What would you like to talk about" required></textarea>
+            <p class="cf-msg" id="cfMessageMsg" hidden>Enter a message.</p>
+          </div>
+          <div class="cf-actions">
+            <p class="cf-note">Your message goes straight to Tucker.</p>
+            <button class="cf-submit" type="submit">Send message</button>
+          </div>
+        </div>
+        <div class="cf-done" id="contactDone" role="status" aria-live="polite" tabindex="-1" hidden>
+          <span class="cf-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <p class="cf-done-title" id="contactDoneTitle">Message sent. I will get back to you soon.</p>
+          <p class="cf-done-sub" id="contactDoneSub" hidden>This is a local preview, so nothing was sent.</p>
+        </div>
+        <p class="cf-error" id="contactError" role="alert" hidden>Something went wrong. Please try again in a moment.</p>
+      </form>
+      <ul class="closing-links reveal" style="--d:300ms">
+        <li><a class="link-chev" href="https://www.linkedin.com/in/tucker-peters/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="link-chev" href="https://github.com/TuckerPeters" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a class="link-chev" href="https://www.niska.ai" target="_blank" rel="noopener">Niska</a></li>
+      </ul>
+    </div>
+    <div class="closing-scene" aria-hidden="true"><img src="assets/soho-day.jpg" alt="" width="3840" height="2551" loading="lazy" decoding="async"></div>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Tucker Peters</span>
+        <nav aria-label="Footer">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#research">Research</a>
+          <a href="#top">Back to top</a>
+        </nav>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<!-- DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" tabindex="-1">
+  <button class="drawer-close" id="drawerClose" type="button" aria-label="Close details">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <div class="drawer-scroll" id="drawerContent"></div>
+</aside>
+
+<script src="main.js" defer></script>
+</body>
 </html>

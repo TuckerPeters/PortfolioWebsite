@@ -1,0 +1,54 @@
+# Tucker Peters
+
+> Tucker Peters is a tech founder and builder working on defense technology, decentralized systems, and applied AI. He is Co-Founder of Niska, an AI infrastructure company that builds vertical platforms, and Co-Creator and Research Lead on DIU and Team Niska, Innovating for Defense. He studies at William & Mary, where he is pursuing Finance and Government, and he is from Westport, Connecticut.
+
+## Who he is
+
+- Co-Founder of Niska, where the team builds AI infrastructure and vertical platforms for defense, financial services, real estate, and politics.
+- Co-Creator and Research Lead, DIU and Team Niska, Innovating for Defense.
+- Founder and President of the William & Mary AI Club.
+- Founder and CEO of GenEdu, a software and product studio, from 2024 to Spring 2026.
+- Digital Strategy and AI Infrastructure Intern at WGS Systems in Spring 2026.
+
+## Work
+
+### Niska
+
+Niska builds production AI systems that turn messy, unstructured operational work into reliable end-to-end execution. A shared AI backbone routes multi-step work across tools and specialized agents, so teams get finished outcomes instead of disconnected answers. Human oversight, verification, and auditability are built into the workflow. As supporting evidence, cited search across libraries of 300,000+ pages now takes seconds instead of hours, and 281,857 documents moved to the first production tenant with none missing.
+
+### DIU and Team Niska, Innovating for Defense
+
+Decentralized command and control that lets a swarm of aircraft coordinate, verify targets together, and keep flying the mission even when communications are degraded or denied. Aircraft confirm a target only when several independently agree, so no single aircraft becomes a single point of failure. The swarm keeps executing the mission as individual aircraft drop out, because coordination is shared across the swarm instead of held by one node. An insect-inspired edge AI design is built to let the swarm grow stronger with scale, including when communications are denied. As supporting evidence, the approach was validated across 54,000 simulated missions, with 97% mission completion at 32 aircraft, and the research draws on 100+ interviews with US and Finnish operators and leaders. The work supports the DIU Massed Modular Aircraft area under designation ACC-626 for sponsor HQ ACC.
+
+### WGS Systems
+
+At WGS Systems, a government contracting firm, Tucker worked on AI strategy and deployment for federal business development. He built a cloud, on-premise, and hybrid deployment analysis that shaped AI strategy across the firm's $500M+ federal contract portfolio, helped deploy an on-prem business development platform that scores SAM.gov opportunities and drafts proposals, built opportunity tracking across SAM.gov, GovWin, and EBI, and redesigned the company website.
+
+### William & Mary AI Club
+
+Tucker founded the university's first AI Club to build a technical community that ships applied AI systems. The club built applied AI tools spanning transfer credit, pre-major advising, research discovery, Athletics cost planning, and syllabus analysis, grew to 150+ members in one semester, raised $35,000+ in sponsorships, and organized the 2026 AI Case-a-thon sponsored by Air Combat Command.
+
+### GenEdu
+
+GenEdu is the software and product studio Tucker founded. It shipped 5+ client products across learning and professional services, including an AI reading assistant for students with learning differences built on OCR and NLP pipelines, custom AI web platforms, and white-label integrations.
+
+## Research focus
+
+Tucker describes his current research at a high level across three areas.
+
+- Decentralized Autonomy. How groups of autonomous machines can coordinate, check one another, and keep working when communication is weak, contested, or gone, and how a swarm stays reliable as it grows and as individual members drop out.
+- Applied Agent Systems. How AI systems can plan, check, and carry out complex real-world workflows alongside the people responsible for them, while people keep oversight, verification, and the final say.
+- Human Augmentation and Interfaces. How new kinds of interfaces and ambient sensing could extend what people perceive, notice, and decide, so technology becomes a natural extension of a person.
+
+## Education
+
+- William & Mary, B.A. Finance and Government, Expected 2028.
+
+## Official links
+
+- Website at https://tuckerpeters.com/
+- LinkedIn at https://www.linkedin.com/in/tucker-peters/
+- GitHub at https://github.com/TuckerPeters
+- Niska at https://www.niska.ai
+- William & Mary AI Club at https://aiclubwm.com
+- GenEdu at https://genedu.co
