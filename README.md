@@ -1,6 +1,6 @@
 # Tucker Peters Portfolio Website
 
-Static personal site for [tuckerpeters.com](https://tuckerpeters.com). Netlify publishes the repository root with no build step.
+Static personal site for [tuckerpeters.com](https://tuckerpeters.com). Source files live at the repository root. Netlify copies them into `dist` and publishes that folder.
 
 ## Local preview
 

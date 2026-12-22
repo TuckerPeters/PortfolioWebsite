@@ -1,4 +1,8 @@
-# Static site for tuckerpeters.com — publish the repository root with no build step.
+# Static site for tuckerpeters.com.
+# Source files live at the repository root. This Netlify project's UI still
+# has publish directory "dist" from the old Vite build, and the deploy step
+# can keep looking for that folder. Copy the root static files into dist so
+# the deploy publishes the same site either way.
 [build]
-  command = "echo 'Static site: no build step'"
-  publish = "."
+  command = "rm -rf dist && mkdir -p dist && cp index.html styles.css main.js robots.txt sitemap.xml llms.txt favicon.ico favicon-32.png apple-touch-icon.png dist/ && cp -a assets dist/"
+  publish = "dist"
