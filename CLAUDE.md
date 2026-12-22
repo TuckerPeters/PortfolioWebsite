@@ -1,45 +1,22 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance when working with code in this repository.
 
 ## Commands
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production (automatically runs `prebuild` first to copy photos)
-- `npm run preview` - Preview production build locally
-- `npm run check` - Run TypeScript/Svelte type checking
+- `python3 -m http.server 8000` — preview the static site locally
+
+There is no Node/Vite build. Do not restore `npm run build`. Netlify copies the root static files into `dist` because this project's UI publish directory is still `dist`.
 
 ## Architecture
 
-Svelte + TypeScript portfolio website built with Vite, deployed on Netlify.
+Static HTML/CSS/JS site deployed on Netlify from the repository root.
 
-### Routing
+- `index.html` — single-page site, including the Netlify contact form
+- `styles.css` / `main.js` — presentation and client behavior
+- `assets/` — images and font files
+- `robots.txt`, `sitemap.xml`, `llms.txt` — served as real files from the site root
 
-Routes are defined in `App.svelte` using svelte-routing:
-- `/` → Home.svelte
-- `/projects` → Projects.svelte
-- `/experience` → Experience.svelte
-- `/contact` → Contact.svelte
+## Deployment
 
-Netlify handles SPA routing via `netlify.toml` redirect rules (all paths → index.html).
-
-### Theming
-
-Dark/light mode is implemented via CSS variables on `:global(html)` and `:global(html.dark)` in `App.svelte`. Theme state persists to localStorage and respects system preference on first visit.
-
-### Layout Structure
-
-`App.svelte` orchestrates the layout:
-- `Header.svelte` - Navigation bar with sidebar toggle
-- `Sidebar.svelte` - Collapsible side navigation (controlled by `isSidebarOpen`)
-- Content wrapper adjusts margin when sidebar opens (768px+ breakpoint)
-- `Footer.svelte` - Page footer
-- `ThemeToggle.svelte` - Floating theme switcher (positioned outside main container)
-
-### Build Process
-
-The `prebuild` script (`copy-photos.js`) copies images from `/photos` to `/public/photos` before each build. This ensures photos are available as static assets in production.
-
-### Path Alias
-
-`@photos` is aliased to the `/photos` directory in `vite.config.ts`.
+`netlify.toml` copies the root static files into `dist` and publishes that folder. There is no SPA catch-all redirect, so `/robots.txt`, `/sitemap.xml`, `/llms.txt`, and `/assets/*` are served directly.
